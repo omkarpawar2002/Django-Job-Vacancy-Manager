@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+    <title>ADD JOB</title>
+{% endblock %}
+
+{% block content %}
+<div class="container bg-success p-2 text-light bg-opacity-10" style="padding: 30px;">
+    <h1 style="text-align: center;">ADD JOB VACANCY</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{form | crispy}}
+        <button type="submit" class="btn btn-light col-5">ADD JOB</button>
+        <button type="reset" class="btn btn-light col-5 float-end">RESET JOB</button>
+    </form>
+</div>
+{% endblock %}

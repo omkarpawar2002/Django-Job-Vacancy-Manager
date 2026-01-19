@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>DISPLAY JOB</title>
+{% endblock %}
+
+{% block content %}
+<!-- <table class="table table-striped"> -->
+<table class="table table-success table-striped table-hover shadow-sm">
+    <thead class="table-dark">
+        <tr style="text-align: center;">
+            <th>JOB TITLE</th>
+            <th>SALARY</th>
+            <th>EXPERIENCE</th>
+            <th>SKILLS</th>
+            <th>PREFERRED SKILLS</th>
+            <th>DESCRIPTION</th>
+            <th>IS_OPEN</th>
+            <th>ACTIONS</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for record in records %}
+        <tr style="text-align: center;">
+            <td>{{record.job_title}}</td>
+            <td>{{record.salary}}</td>
+            <td>{{record.experience}}</td>
+            <td>{{record.skills}}</td>
+            <td>{{record.preferred_skills}}</td>
+            <td>{{record.description}}</td>
+            <td>{{record.is_open}}</td>
+            <td>
+                <a href="{% url 'Update_Jobs' record.id %}"><button
+                        class="btn btn-outline-dark btn-sm me-2">UPDATE</button></a>
+                <a href="{% url 'Delete_Jobs' record.id %}"><button
+                        class="btn btn-outline-dark btn-sm me-2">DELETE</button></a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

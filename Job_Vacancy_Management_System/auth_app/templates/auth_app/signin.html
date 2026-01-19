@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>SIGN IN / LOG IN</title>
+{% endblock %}
+
+{% block content %}
+<div class="container bg-success p-2 text-light bg-opacity-10">
+    <h1 style="text-align: center;">SIGN IN / LOG IN</h1>
+    <form method="post">
+        {% csrf_token %}
+        <div>
+            <label for="username">USERNAME</label>
+            <input type="text" name="username" id="username" class="form-control">
+        </div>
+        <br>
+        <div>
+            <label for="password">PASSWORD</label>
+            <input type="password" name="password" id="password" class="form-control">
+        </div>
+        <br>
+        <div>
+            <button type="submit" class="btn btn-light col-5">SIGN IN</button>
+            <a href="{% url 'Sign_Up' %}"><button type="button" class="btn btn-light col-5 float-end">SIGN
+                    UP</button></a>
+        </div>
+    </form>
+</div>
+{% endblock %}

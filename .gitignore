@@ -1,0 +1,36 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.env
+.venv
+
+# Django sensitive files
+db.sqlite3  # Even if using MySQL, keep this in case of local testing
+/static/    # Only ignore if you use 'collectstatic' for production
+/media/     # Ignore user-uploaded files (resumes, photos)
+
+# Secret Files
+.env
+local_settings.py
+
+# IDE / Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS Metadata
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+
+# MySQL / Database dumps
+*.sql

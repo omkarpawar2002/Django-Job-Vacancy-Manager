@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+<title>DELETE JOB</title>
+{% endblock %}
+
+{% block content %}
+<div class="container bg-success p-2 text-light bg-opacity-10">
+    <h1 style="text-align: center; text-decoration: underline;">DELETE JOB DETAILS</h1>
+    <form method="post">
+        <h2 style="margin-top: 20px;text-align: center;">Are You Sure Want To Delete {{obj.job_title}} Vacancy From Portal
+        </h2>
+        {% csrf_token %}
+        <h3 style="margin-top: 20px;text-align: center;">{{obj.job_title}} Now Deleted From Portal</h3>
+        <button type="submit" class="btn btn-light col-5">DELETE JOB</button>
+        <a href="{% url 'Display_Jobs' %}"><button type="button" class="btn btn-light col-5 float-end">CANCEL
+                JOB</button></a>
+    </form>
+</div>
+{% endblock %}

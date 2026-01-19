@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+    <title>UPDATE JOB</title>
+{% endblock %}
+
+{% block content %}
+<div class="container bg-success p-2 text-light bg-opacity-10">
+    <h1 style="text-align: center; text-decoration: underline;">UPDATE JOB DETAILS</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{form | crispy}}
+        <button type="submit" class="btn btn-light col-5">UPDATE JOB</button>
+        <a href="{% url 'Display_Jobs' %}"><button type="button" class="btn btn-light col-5 float-end">CANCEL JOB</button></a>
+    </form>
+</div>
+{% endblock %}
